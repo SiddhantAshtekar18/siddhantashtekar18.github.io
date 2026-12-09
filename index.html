@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siddhant Ashtekar — Intro, Dev Tools &amp; Arcade</title>
+  <meta name="description" content="Siddhant Ashtekar (@SiddhantAshtekar18) — Introduction page, interactive developer tools, and browser mini-game hosted on GitHub Pages.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#intro">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>sidashtekar</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#intro">Intro</a>
+        <a href="#projects">Projects</a>
+        <a href="#tools">Dev Tools</a>
+        <a href="#game">Mini-Game</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="intro" class="hero card">
+      <div class="badge">Available on GitHub Pages</div>
+      <h1>Hi, I'm <span class="accent">Siddhant Ashtekar</span></h1>
+      <p class="subtitle">
+        Developer &amp; builder (<code>@SiddhantAshtekar18</code>). Here is my personal intro,
+        a few quick browser dev utilities, and an arcade mini-game to unwind.
+      </p>
+      <div class="cta-row">
+        <a class="btn primary" href="https://github.com/SiddhantAshtekar18" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+        <a class="btn secondary" href="mailto:ashtekarsiddhant@gmail.com">Email Me</a>
+        <a class="btn ghost" href="#game">Play Mini-Game</a>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2>Selected Projects</h2>
+        <p>Public repositories from <a href="https://github.com/SiddhantAshtekar18?tab=repositories" target="_blank" rel="noopener noreferrer">@SiddhantAshtekar18</a></p>
+      </div>
+      <div class="grid-3">
+        <article class="card project-card">
+          <h3>verivm</h3>
+          <p>Systems &amp; virtual machine exploration repository.</p>
+          <a class="card-link" href="https://github.com/SiddhantAshtekar18/verivm" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+        <article class="card project-card">
+          <h3>ultrawide-video</h3>
+          <p>Browser extension to fit videos cleanly to custom ultrawide aspect ratios.</p>
+          <a class="card-link" href="https://github.com/SiddhantAshtekar18/ultrawide-video" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+        <article class="card project-card">
+          <h3>neetcode-submissions</h3>
+          <p>Algorithm and data-structure problem solutions and practice archive.</p>
+          <a class="card-link" href="https://github.com/SiddhantAshtekar18/neetcode-submissions" target="_blank" rel="noopener noreferrer">View on GitHub &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="section-head">
+        <h2>Browser Dev Tools</h2>
+        <p>Client-side utilities — everything runs locally in your browser.</p>
+      </div>
+
+      <div class="card tool-card">
+        <div class="tabs" role="tablist" aria-label="Developer tools">
+          <button class="tab active" role="tab" aria-selected="true" data-tab="json">JSON Formatter</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab="encode">Base64 &amp; URL</button>
+        </div>
+
+        <div id="tab-json" class="tab-panel active">
+          <label for="json-input" class="field-label">Input JSON</label>
+          <textarea id="json-input" rows="6" spellcheck="false" placeholder='{"hello":"world","active":true}'></textarea>
+          <div class="tool-actions">
+            <button id="btn-format-json" class="btn primary" type="button">Format (2 spaces)</button>
+            <button id="btn-minify-json" class="btn secondary" type="button">Minify</button>
+            <button id="btn-copy-json" class="btn ghost" type="button">Copy</button>
+          </div>
+          <p id="json-status" class="status-msg" aria-live="polite"></p>
+        </div>
+
+        <div id="tab-encode" class="tab-panel">
+          <label for="text-input" class="field-label">Input Text</label>
+          <textarea id="text-input" rows="4" spellcheck="false" placeholder="Type text to encode or decode..."></textarea>
+          <div class="tool-actions">
+            <button id="btn-b64-enc" class="btn primary" type="button">Base64 Encode</button>
+            <button id="btn-b64-dec" class="btn secondary" type="button">Base64 Decode</button>
+            <button id="btn-url-enc" class="btn secondary" type="button">URL Encode</button>
+            <button id="btn-url-dec" class="btn ghost" type="button">URL Decode</button>
+          </div>
+          <label for="text-output" class="field-label">Output</label>
+          <textarea id="text-output" rows="4" readonly spellcheck="false" placeholder="Result appears here..."></textarea>
+          <p id="encode-status" class="status-msg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="game" class="section">
+      <div class="section-head">
+        <h2>Grid Snake Mini-Game</h2>
+        <p>Use Arrow keys or WASD (or the pad below on touch devices). Collect glowing nodes without hitting walls or yourself.</p>
+      </div>
+
+      <div class="card game-card">
+        <div class="game-hud">
+          <div class="hud-stat">Score: <strong id="score">0</strong></div>
+          <div class="hud-stat">Best: <strong id="best-score">0</strong></div>
+          <div class="game-controls-top">
+            <button id="btn-start-game" class="btn primary" type="button">Start / Restart</button>
+            <button id="btn-pause-game" class="btn secondary" type="button">Pause</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="400" height="400" aria-label="Grid Snake game board"></canvas>
+          <div id="game-overlay" class="game-overlay">
+            <p id="overlay-text">Press Start or Space to Play</p>
+          </div>
+        </div>
+
+        <div class="dpad" aria-label="Touch direction controls">
+          <button type="button" class="dpad-btn up" data-dir="up" aria-label="Move up">&#9650;</button>
+          <div class="dpad-mid">
+            <button type="button" class="dpad-btn" data-dir="left" aria-label="Move left">&#9664;</button>
+            <button type="button" class="dpad-btn" data-dir="down" aria-label="Move down">&#9660;</button>
+            <button type="button" class="dpad-btn" data-dir="right" aria-label="Move right">&#9654;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year"></span> Siddhant Ashtekar</span>
+      <a href="https://github.com/SiddhantAshtekar18" target="_blank" rel="noopener noreferrer">github.com/SiddhantAshtekar18</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
